@@ -1,0 +1,6 @@
+resultats.csv
+__pycache__/
+.ipynb_checkpoints/
+camembert-winer/
+*.zip
+.venv/

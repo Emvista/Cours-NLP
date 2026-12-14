@@ -1,0 +1,37 @@
+@prefix ann:  <http://supdeweb.fr/annotation#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Ontologie du schéma d'annotation (cours du 10 décembre), en Turtle.
+# Mêmes classes et propriétés que dans Protégé.
+
+<http://supdeweb.fr/annotation> a owl:Ontology ;
+    rdfs:comment "Schéma d'annotation des entités nommées, cours NLP SupDeWeb"@fr .
+
+ann:Entite       a owl:Class ; rdfs:label "Entité"@fr .
+ann:Personne     a owl:Class ; rdfs:subClassOf ann:Entite ; rdfs:label "Personne"@fr .
+ann:Organisation a owl:Class ; rdfs:subClassOf ann:Entite ; rdfs:label "Organisation"@fr .
+ann:Lieu         a owl:Class ; rdfs:subClassOf ann:Entite ; rdfs:label "Lieu"@fr ;
+    owl:disjointWith ann:Personne, ann:Organisation, ann:Date .
+ann:Date         a owl:Class ; rdfs:subClassOf ann:Entite ; rdfs:label "Date"@fr .
+
+ann:Article      a owl:Class ; rdfs:label "Article"@fr .
+ann:Theme        a owl:Class ; rdfs:label "Thème"@fr .
+
+ann:aPourTheme a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain ann:Article ; rdfs:range ann:Theme ; rdfs:label "a pour thème"@fr .
+ann:mentionne a owl:ObjectProperty ;
+    rdfs:domain ann:Article ; rdfs:range ann:Entite ; rdfs:label "mentionne"@fr .
+
+ann:Politique a ann:Theme .
+ann:Economie a ann:Theme .
+ann:Societe a ann:Theme .
+ann:Sport a ann:Theme .
+ann:Culture a ann:Theme .
+ann:SciencesEnvironnement a ann:Theme .
+
+# Les six thèmes sont distincts : sans cela, un raisonneur conclurait
+# qu'un article à deux thèmes prouve que ces deux thèmes sont le même individu.
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( ann:Politique ann:Economie ann:Societe ann:Sport ann:Culture ann:SciencesEnvironnement ) .
